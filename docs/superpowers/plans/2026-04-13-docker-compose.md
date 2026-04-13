@@ -41,7 +41,7 @@ Expected: Docker prints the resolved config with no errors
 - [ ] **Step 3: Build and start the container**
 
 Run: `docker compose up --build -d`
-Expected: image builds and container starts, output ends with `Container ping-server-ping-server-1  Started`
+Expected: image builds and container starts, output ends with `Container ping-server  Started`
 
 - [ ] **Step 4: Smoke test the ping endpoint**
 
