@@ -1,0 +1,12 @@
+{
+  "name": "ping-server",
+  "version": "1.0.0",
+  "description": "Minimal Node.js ping server",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test server.test.js"
+  },
+  "license": "MIT"
+}
