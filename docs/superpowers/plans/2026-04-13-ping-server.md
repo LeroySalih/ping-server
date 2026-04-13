@@ -80,7 +80,13 @@ function get(path) {
     const req = http.get({ host: 'localhost', port: 8080, path }, (res) => {
       let raw = '';
       res.on('data', (chunk) => { raw += chunk; });
-      res.on('end', () => resolve({ statusCode: res.statusCode, body: JSON.parse(raw) }));
+      res.on('end', () => {
+        try {
+          resolve({ statusCode: res.statusCode, body: JSON.parse(raw) });
+        } catch (e) {
+          reject(new Error(`Failed to parse response body as JSON: ${raw}`));
+        }
+      });
     });
     req.on('error', reject);
   });
